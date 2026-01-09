@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Prescription – MediCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prescription.css">
+ <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Medi<span>Care</span></div>
+
+  <!-- Burger Icon -->
+  <div class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="product.html">Medicines</a></li>
+  <li><a href="prescription.html" class="active">Prescription</a></li>
+  <li><a href="cart.html">Cart <span id="cartCount">0</span></a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="#" class="logout-btn" onclick="logoutConfirm()">Logout</a></li>
+</ul>
+
+</nav>
+
+
+<div class="container">
+<h2>Upload Prescription</h2>
+
+<div class="upload">
+  <input type="file" id="file">
+  <br>
+  <button onclick="analyze()">Analyze Prescription</button>
+</div>
+
+<table id="table" style="display:none">
+<thead>
+<tr>
+<th>Tablet</th>
+<th>Use</th>
+<th>Dosage</th>
+<th>Health Tip</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="list"></tbody>
+</table>
+
+<!-- HISTORY -->
+<div class="history">
+  <h3>Prescription History</h3>
+  <ul id="historyList"></ul>
+</div>
+</div>
+
+<!-- WARNING MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>⚠ Doctor Warning</h3>
+    <p id="warningText"></p>
+    <button onclick="closeModal()">OK</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>MediCare</h3>
+      <p>Your trusted online medical store.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <p>Home</p>
+      <p>Medicines</p>
+      <p>Prescription</p>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <p>Help Center</p>
+      <p>Privacy Policy</p>
+      <p>Terms & Conditions</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 support@medicare.com</p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 MediCare. All rights reserved.</p>
+</footer>
+
+<script>
+const medicines=[
+ {name:"Paracetamol",use:"Fever & pain",dose:"Morning & Night",tip:"Drink more water",price:30,warning:"Avoid alcohol"},
+ {name:"Cetirizine",use:"Allergy",dose:"Night",tip:"May cause sleep",price:45,warning:"Do not drive"},
+ {name:"Azithromycin",use:"Infection",dose:"Morning",tip:"Take after food",price:120,warning:"Complete full course"},
+ {name:"Pantoprazole",use:"Acidity",dose:"Morning",tip:"Take before food",price:60,warning:"Avoid spicy food"}
+];
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+let history=JSON.parse(localStorage.getItem("history"))||[];
+document.getElementById("cartCount").innerText=cart.length;
+
+function analyze(){
+ if(document.getElementById("file").files.length===0){
+   alert("Upload prescription");return;
+ }
+ document.getElementById("table").style.display="table";
+ const list=document.getElementById("list");
+ list.innerHTML="";
+ medicines.forEach((m,i)=>{
+   list.innerHTML+=`
+   <tr>
+   <td>${m.name}</td>
+   <td>${m.use}</td>
+   <td>${m.dose}</td>
+   <td>${m.tip}</td>
+   <td>₹${m.price}</td>
+   <td>
+     <button onclick="addCart(${i})">Add</button>
+     <button onclick="showWarning(${i})">⚠</button>
+   </td>
+   </tr>`;
+ });
+ saveHistory();
+ renderHistory();
+}
+
+function addCart(i){
+ cart.push(medicines[i]);
+ localStorage.setItem("cart",JSON.stringify(cart));
+ document.getElementById("cartCount").innerText=cart.length;
+}
+
+function saveHistory(){
+ history.push("Prescription checked on "+new Date().toLocaleString());
+ localStorage.setItem("history",JSON.stringify(history));
+}
+
+function renderHistory(){
+ const h=document.getElementById("historyList");
+ h.innerHTML="";
+ history.forEach(item=>h.innerHTML+=`<li>${item}</li>`);
+}
+
+function showWarning(i){
+ document.getElementById("warningText").innerText=medicines[i].warning;
+ document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+renderHistory();
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+});
+
+// logout function 
+function logoutConfirm(){
+  const confirmLogout = confirm("Are you sure you want to logout?");
+
+  if(confirmLogout){
+    localStorage.removeItem("loggedIn");
+    window.location.href = "index.html";
+  }
+}
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>

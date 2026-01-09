@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medicines – MediCare</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="product.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Medi<span>Care</span></div>
+
+  <!-- Burger Icon -->
+  <div class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+ <ul class="nav-links" id="navLinks">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="product.html" class="active">Medicines</a></li>
+  <li><a href="prescription.html">Prescription</a></li>
+  <li><a href="cart.html">Cart <span id="cartCount">0</span></a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="#" class="logout-btn" onclick="logoutConfirm()">Logout</a></li>
+</ul>
+</nav>
+
+
+<!-- PRODUCT GRID -->
+<section class="section">
+  <h2>All Medicines</h2>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>MediCare</h3>
+      <p>Your trusted online medical store.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <p>Home</p>
+      <p>Medicines</p>
+      <p>Prescription</p>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <p>Help Center</p>
+      <p>Privacy Policy</p>
+      <p>Terms & Conditions</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 support@medicare.com</p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 MediCare. All rights reserved.</p>
+</footer>
+
+<script>
+  // 20 products
+  const products = [
+    {id:1,name:"Paracetamol",desc:"Fever & pain relief",price:30,img:"https://www.biofieldpharma.com/wp-content/uploads/2023/06/BIOFIELD-PYREGEM-TAB-1-scaled.jpg"},
+    {id:2,name:"Vitamin C",desc:"Boost immunity",price:120,img:"https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/nfs/nfs01300/y/39.jpg"},
+    {id:3,name:"BP Monitor",desc:"Digital BP device",price:1500,img:"https://onemg.gumlet.io/l_watermark_346,w_480,h_480/a_ignore,w_480,h_480,c_fit,q_auto,f_auto/pharmacy-production-rxs%2F1732097966_crop_78.png"},
+    {id:4,name:"Thermometer",desc:"Body temperature",price:250,img:"https://drtrust.in/cdn/shop/files/30802567528494.jpg?v=1703333960&width=1200"},
+    {id:5,name:"Hand Sanitizer",desc:"Kills 99.9% germs",price:90,img:"https://erp.flpindia.net/FBO_Documents/ProductImages//328al1.jpg"},
+    {id:6,name:"First Aid Kit",desc:"Emergency medical kit",price:650,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP7FxA4H4QKQHgrMlZvRl5bkzk_lYs4vDykQ&s"},
+    {id:7,name:"Cough Syrup",desc:"Relieves cough",price:150,img:"https://images.ctfassets.net/kytey10holgp/42WN19r5a1IZVSjFBxP7Vm/93374f349f67891df549a8ee3a2a9104/thumbnail_Benedryl_20_203.jpg?fm=webp&w=3840"},
+    {id:8,name:"Antacid Tablets",desc:"For acidity relief",price:45,img:"https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/gxa/gxa00657/y/34.jpg"},
+    {id:9,name:"Multivitamins",desc:"Daily nutrition",price:200,img:"https://herbalplanet.in/wp-content/uploads/2025/12/Vitamin-Mineral-Complex-India.jpg"},
+    {id:10,name:"Eye Drops",desc:"Relieves irritation",price:120,img:"https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTrPFlCnDDm9vAvLIM1RbPwTPaJ-sANt4B4_b-RBM8PPX9I6Lw7EdBepsAlX-bNYCkylMG4p14DkJCej7KDFwyKuNsAaVD8SrNCajKkTPrk5wZWuFqSHcVTVTUGJngXQ4TjKsSe4Ak&usqp=CAc"},
+    {id:11,name:"Bandages",desc:"For cuts & wounds",price:60,img:"https://m.media-amazon.com/images/I/71bqvwZVdML._AC_UF1000,1000_QL80_.jpg"},
+    {id:12,name:"Glucose Drink",desc:"Energy booster",price:80,img:"https://m.media-amazon.com/images/I/71I-N0y8+FL.jpg"},
+    {id:13,name:"Pain Relief Gel",desc:"Muscle pain relief",price:180,img:"https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQWsBZiyDht9gSKFStgkJasrAe05yxYp072HSJivYD6J4AxUYfVgDjtuX5Latxbj7Ia4vvjp7y2skBRV3Du6hbxyWz5cZVYTG1H2WTih0w-CyGWTGI2T6_EzXogxrwDWzjfoGSqv3c&usqp=CAc"},
+    {id:14,name:"Allergy Medicine",desc:"Relieves allergies",price:220,img:"https://m.media-amazon.com/images/I/51Yv1gnRmzL._AC_UF1000,1000_QL80_.jpg"},
+    {id:15,name:"Vitamin D",desc:"Bone health",price:140,img:"https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRWbcZT1zaN9u3Py1uXuTRSAnfJx3oj19BJyziatNisRQnotK4fAyJfKGoiZQRRSEuJBd1HeZ0_3us3kr2iiW3F_PpOguhKJxqxMKhWKhvmm2NWViQtOZ2ZhfCgKedeUefr1H06jailCw&usqp=CAc"},
+    {id:16,name:"Ointment",desc:"Skin care",price:110,img:"https://5.imimg.com/data5/GLADMIN/Default/2022/6/WM/OK/VB/43668/ointment-500x500.jpg"},
+    {id:17,name:"Ear Drops",desc:"Ear infection relief",price:130,img:"https://cdn-iledicn.nitrocdn.com/KjyRAntOGZasZcFVMOMcUJEXiPVaSWgm/assets/images/optimized/rev-6cb3846/www.alicantodrugs.com/wp-content/uploads/2023/10/Cantoflox-Eye-and-Ear-Drops.jpg"},
+    {id:18,name:"Vitamin B12",desc:"Boost energy",price:150,img:"https://5.imimg.com/data5/SELLER/Default/2023/3/VS/ZM/WP/147717934/new-product.jpeg"},
+    {id:19,name:"Anti-Diabetic Tablets",desc:"Blood sugar control",price:250,img:"https://cpimg.tistatic.com/08613568/b/4/Antidiabetic-Drug.jpg"},
+    {id:20,name:"Cold Tablets",desc:"Relieves cold",price:100,img:"https://tiimg.tistatic.com/fp/1/007/663/glavild-m-vildagliptin-metformin-tablets-10x15-alu-alu-pack-132.jpg"}
+  ];
+
+  const productGrid = document.getElementById("productGrid");
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function updateCartCount() {
+    document.getElementById("cartCount").innerText = cart.length;
+  }
+
+  // render products
+  products.forEach(product => {
+    const card = document.createElement("div");
+    card.classList.add("product-card");
+    card.innerHTML = `
+      <img src="${product.img}" alt="${product.name}">
+      <h3>${product.name}</h3>
+      <p>${product.desc}</p>
+      <span>₹${product.price}</span>
+      <button data-id="${product.id}">Add to Cart</button>
+    `;
+    productGrid.appendChild(card);
+  });
+
+  // Add to cart
+  productGrid.addEventListener("click", e => {
+    if(e.target.tagName === "BUTTON"){
+      const id = parseInt(e.target.dataset.id);
+      const selected = products.find(p=>p.id===id);
+      cart.push(selected);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      alert(`${selected.name} added to cart`);
+    }
+  });
+
+  // initial count
+  updateCartCount();
+  const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+});
+
+function logoutConfirm(){
+  const confirmLogout = confirm("Are you sure you want to logout?");
+
+  if(confirmLogout){
+    localStorage.removeItem("loggedIn");
+    window.location.href = "index.html";
+  }
+}
+</script>
+</body>
+</html>

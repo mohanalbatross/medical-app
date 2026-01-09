@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediCare – Online Medical Store</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Medi<span>Care</span></div>
+
+  <!-- Burger Icon -->
+  <div class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+<ul class="nav-links" id="navLinks">
+  <li><a href="home.html" class="active">Home</a></li>
+  <li><a href="product.html" >Medicines</a></li>
+  <li><a href="prescription.html">Prescription</a></li>
+  <li><a href="cart.html">Cart <span id="cartCount"></span></a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="#" class="logout-btn" onclick="logoutConfirm()">Logout</a></li>
+</ul>
+
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Your Trusted Online Medical Store</h1>
+    <p>Genuine Medicines • Fast Delivery • Best Prices</p>
+    <a href="product.html" class="primary-btn">Shop Medicines</a>
+  </div>
+</section>
+
+<!-- DISCOVER PRODUCTS -->
+<section class="section">
+  <h2>Discover Our Products</h2>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://www.stelonbiotech.com/wp-content/uploads/2022/04/PYREMUST-650-TAB.jpg" alt="">
+      <h3>Paracetamol</h3>
+      <p>Fever & pain relief tablet</p>
+      <span>₹30</span>
+      
+    </div>
+
+    <div class="product-card">
+      <img src="https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/nfs/nfs01300/y/39.jpg" alt="">
+      <h3>Vitamin C</h3>
+      <p>Boost immunity capsules</p>
+      <span>₹120</span>
+      
+    </div>
+
+    <div class="product-card">
+      <img src="https://onemg.gumlet.io/l_watermark_346,w_480,h_480/a_ignore,w_480,h_480,c_fit,q_auto,f_auto/pharmacy-production-rxs%2F1732097966_crop_78.png" alt="">
+      <h3>BP Monitor</h3>
+      <p>Digital blood pressure device</p>
+      <span>₹1500</span>
+    
+    </div>
+  </div>
+</section>
+
+<!-- LATEST PRODUCTS -->
+<section class="section light-bg">
+  <h2>Latest Products</h2>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://cpimg.tistatic.com/11380396/b/4/Digital-Thermometer.jpeg">
+      <h3>Thermometer</h3>
+      <p>Accurate body temperature</p>
+      <span>₹250</span>
+      
+    </div>
+
+    <div class="product-card">
+      <img src="https://erp.flpindia.net/FBO_Documents/ProductImages//328al1.jpg">
+      <h3>Hand Sanitizer</h3>
+      <p>Kills 99.9% germs</p>
+      <span>₹90</span>
+      
+    </div>
+
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP7FxA4H4QKQHgrMlZvRl5bkzk_lYs4vDykQ&s">
+      <h3>First Aid Kit</h3>
+      <p>Emergency medical kit</p>
+      <span>₹650</span>
+      
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="section">
+  <h2>Why Choose MediCare</h2>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <i class="fa-solid fa-capsules"></i>
+      <h4>Genuine Medicines</h4>
+      <p>100% certified products</p>
+    </div>
+
+    <div class="why-card">
+      <i class="fa-solid fa-truck-fast"></i>
+      <h4>Fast Delivery</h4>
+      <p>Doorstep delivery</p>
+    </div>
+
+    <div class="why-card">
+      <i class="fa-solid fa-indian-rupee-sign"></i>
+      <h4>Best Prices</h4>
+      <p>Affordable healthcare</p>
+    </div>
+
+    <div class="why-card">
+      <i class="fa-solid fa-headset"></i>
+      <h4>24/7 Support</h4>
+      <p>Customer assistance</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section light-bg">
+  <h2>Customer Reviews</h2>
+
+  <div class="review-grid">
+    <div class="review-card">
+      <p>"Very fast delivery and genuine medicines."</p>
+      <h4>Arun</h4>
+    </div>
+
+    <div class="review-card">
+      <p>"Easy ordering and affordable prices."</p>
+      <h4>Priya</h4>
+    </div>
+
+    <div class="review-card">
+      <p>"Best online pharmacy experience."</p>
+      <h4>Karthik</h4>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Join Our MediCare Family</h2>
+  <p>Get health tips & exclusive offers</p>
+  <input type="email" placeholder="Enter your email">
+  <button>Subscribe</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>MediCare</h3>
+      <p>Your trusted online medical store.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p>Home</p>
+      <p>Medicines</p>
+      <p>Prescription</p>
+    </div>
+
+    <div>
+      <h4>Support</h4>
+      <p>Help Center</p>
+      <p>Privacy Policy</p>
+      <p>Terms & Conditions</p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 support@medicare.com</p>
+    </div>
+  </div>
+
+  <p class="copyright">© 2026 MediCare. All rights reserved.</p>
+</footer>
+<script>
+if(!localStorage.getItem("loggedIn")){
+  window.location.href = "login.html";
+}
+</script>
+
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Cart – MediCare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cart.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Medi<span>Care</span></div>
+  <div class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+
+<ul class="nav-links" id="navLinks">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="product.html" >Medicines</a></li>
+  <li><a href="prescription.html">Prescription</a></li>
+  <li><a href="cart.html" class="active">Cart <span id="cartCount">0</span></a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="#" class="logout-btn" onclick="logoutConfirm()">Logout</a></li>
+</ul>
+
+</nav>
+
+<!-- CART -->
+<div class="container">
+  <h2>Your Cart</h2>
+
+  <div id="cartItems"></div>
+
+  <div class="total">
+    Total Amount: ₹<span id="total">0</span>
+  </div>
+
+  <!-- USER DETAILS FORM -->
+  <div class="order-form">
+    <h3>Delivery Details</h3>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="tel" id="phone" placeholder="Phone Number">
+    <textarea id="address" placeholder="Delivery Address"></textarea>
+  </div>
+
+  <button class="confirm-btn" onclick="confirmOrder()">Confirm Order</button>
+
+  <!-- ORDER MESSAGE -->
+  <div class="order-message" id="orderMessage">
+    <h3>✅ Thank you! Order Confirmed</h3>
+    <p id="orderTime"></p>
+    <p><b>Delivery:</b> Within 3 hours</p>
+    <p><b>Payment:</b> Pay on Delivery</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>MediCare</h3>
+      <p>Your trusted online medical store.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <p>Home</p>
+      <p>Medicines</p>
+      <p>Prescription</p>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <p>Help Center</p>
+      <p>Privacy Policy</p>
+      <p>Terms & Conditions</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 support@medicare.com</p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 MediCare</p>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cartItemsDiv = document.getElementById("cartItems");
+let totalSpan = document.getElementById("total");
+let cartCount = document.getElementById("cartCount");
+
+cartCount.innerText = cart.length;
+let total = 0;
+
+if(cart.length === 0){
+  cartItemsDiv.innerHTML = "<p>Your cart is empty</p>";
+}else{
+  cart.forEach(item=>{
+    let div = document.createElement("div");
+    div.className="cart-item";
+    div.innerHTML = `<span>${item.name}</span><span>₹${item.price}</span>`;
+    cartItemsDiv.appendChild(div);
+    total += item.price;
+  });
+}
+totalSpan.innerText = total;
+
+function confirmOrder(){
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+
+  if(cart.length === 0){
+    alert("Cart is empty");
+    return;
+  }
+
+  if(name === "" || phone === "" || address === ""){
+    alert("Please fill all delivery details");
+    return;
+  }
+
+  if(phone.length < 10){
+    alert("Enter valid phone number");
+    return;
+  }
+
+  let orderHistory = JSON.parse(localStorage.getItem("orderHistory")) || [];
+
+  let newOrder = {
+    customer: { name, phone, address },
+    items: cart,
+    totalAmount: total,
+    orderDate: new Date().toLocaleString()
+  };
+
+  orderHistory.push(newOrder);
+  localStorage.setItem("orderHistory", JSON.stringify(orderHistory));
+
+  document.getElementById("orderMessage").style.display="block";
+  document.getElementById("orderTime").innerText =
+    "Order placed on: " + newOrder.orderDate;
+
+  localStorage.removeItem("cart");
+  cartCount.innerText = 0;
+}
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+});
+
+// logout 
+function logoutConfirm(){
+  const confirmLogout = confirm("Are you sure you want to logout?");
+
+  if(confirmLogout){
+    localStorage.removeItem("loggedIn");
+    window.location.href = "index.html";
+  }
+}
+
+
+
+</script>
+
+</body>
+</html>
